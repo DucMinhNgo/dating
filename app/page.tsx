@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Heart, 
   Calendar as CalendarIcon, 
@@ -107,6 +107,8 @@ export default function Home() {
   const [error, setError] = useState<string>('');
   const [success, setSuccess] = useState<boolean>(false);
   const [mockResponse, setMockResponse] = useState<string | null>(null);
+  const actionBtnRef = useRef<HTMLDivElement>(null);
+  const cardTopRef = useRef<HTMLDivElement>(null);
 
   // Generate next 7 days starting today
   useEffect(() => {
@@ -165,12 +167,21 @@ export default function Home() {
       [activeDayTab]: food
     }));
 
+    // Scroll down to the action buttons smoothly after selection
+    setTimeout(() => {
+      actionBtnRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
+
     // Auto-advance tab to next day if available
     const currentIndex = selectedDayIds.indexOf(activeDayTab);
     if (currentIndex < selectedDayIds.length - 1) {
       setTimeout(() => {
         setActiveDayTab(selectedDayIds[currentIndex + 1]);
-      }, 300); // Elegant delay for feedback
+        // Scroll back to top of card when switching tab
+        setTimeout(() => {
+          cardTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }, 600);
     }
   };
 
@@ -282,7 +293,7 @@ export default function Home() {
             <div className="success-icon">💝</div>
             <h2>Lựa Chọn Đã Được Gửi!</h2>
             <p>
-              Cảm ơn em đã chọn nha! Lịch trình Dating siêu ngon lành của chúng ta đã được gửi trực tiếp đến Telegram rồi nhé. 🥰
+              Cảm ơn Uyên đã chọn nha! Lịch trình Dating siêu ngon lành của chúng ta đã được gửi trực tiếp đến Telegram rồi nhé. 🥰
             </p>
             
             {mockResponse && (
@@ -310,7 +321,7 @@ export default function Home() {
                 <h1>Dating Planner</h1>
                 <div className="subtitle">Thiết Kế Buổi Dating Của Chúng Ta</div>
                 <p>
-                  Chào Uyên iu! Tuần này anh muốn đưa em đi ăn những món em thích vào những ngày em rảnh. 
+                  Chào Uyên iu! Tuần này  tớ muốn đưa Uyên đi ăn những món Uyên thích vào những ngày Uyên rảnh. 
                   Hãy nhấn nút bắt đầu để chọn ngày và món ăn muốn ăn nhé!
                 </p>
                 <button className="btn btn-primary" onClick={() => setStep(2)}>
@@ -325,8 +336,8 @@ export default function Home() {
                 <div className="welcome-logo" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>
                   <CalendarIcon size={40} style={{ color: 'hsl(var(--primary))' }} />
                 </div>
-                <h2>Chọn Ngày Em Rảnh</h2>
-                <div className="subtitle">Em có thể chọn nhiều ngày trong tuần nha</div>
+                <h2>Chọn Ngày Uyên Rảnh</h2>
+                <div className="subtitle">Uyên có thể chọn nhiều ngày trong tuần nha</div>
                 
                 <div className="calendar-grid">
                   {days.map((day) => {
@@ -364,13 +375,13 @@ export default function Home() {
 
             {/* STEP 3: FOOD SELECTION */}
             {step === 3 && (
-              <div>
+              <div ref={cardTopRef}>
                 <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
                   <div className="welcome-logo" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>
                     <Utensils size={40} style={{ color: 'hsl(var(--primary))' }} />
                   </div>
                   <h2>Chọn Món Ăn Muốn Ăn</h2>
-                  <div className="subtitle">Chọn món ngon cho từng ngày em đã chọn nhé</div>
+                  <div className="subtitle">Chọn món ngon cho từng ngày Uyên đã chọn nhé</div>
                 </div>
 
                 {/* Day Tabs */}
@@ -430,7 +441,7 @@ export default function Home() {
                   })}
                 </div>
 
-                <div className="btn-group">
+                <div className="btn-group" ref={actionBtnRef}>
                   <button className="btn btn-secondary" onClick={() => setStep(2)}>
                     <ChevronLeft size={18} style={{ marginRight: 6 }} /> Quay lại
                   </button>
