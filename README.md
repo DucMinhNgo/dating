@@ -1,6 +1,6 @@
 # Dating Planner App ❤️
 
-Một ứng dụng Next.js (App Router) được thiết kế sang trọng, giúp bạn gái dễ dàng lên lịch hẹn hò và chọn món ăn cô ấy muốn. Kết quả lựa chọn sẽ được tự động gửi trực tiếp về Telegram của bạn.
+Một ứng dụng Next.js (App Router) được thiết kế sang trọng, giúp bạn gái dễ dàng lên lịch Dating và chọn món ăn cô ấy muốn. Kết quả lựa chọn sẽ được tự động gửi trực tiếp về Telegram của bạn.
 
 ## Hướng dẫn cài đặt và khởi chạy
 

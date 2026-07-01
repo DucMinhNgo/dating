@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const chatId = process.env.TELEGRAM_CHAT_ID;
 
     // Format selection message
-    let messageText = `💖 <b>LỊCH HẸN HÒ MỚI CỦA CHÚNG TA</b> 💖\n`;
+    let messageText = `💖 <b>LỊCH Dating MỚI CỦA CHÚNG TA</b> 💖\n`;
     messageText += `━━━━━━━━━━━━━━━━━━━━\n\n`;
 
     selections.forEach((item: { dayName: string; dateStr: string; food: { name: string; icon: string } }) => {
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     });
 
     messageText += `━━━━━━━━━━━━━━━━━━━━\n`;
-    messageText += `💌 <i>Chúc hai bạn có một buổi hẹn hò thật ngọt ngào!</i>`;
+    messageText += `💌 <i>Chúc hai bạn có một buổi Dating thật ngọt ngào!</i>`;
 
     // Check if configuration is missing
     if (!token || !chatId) {

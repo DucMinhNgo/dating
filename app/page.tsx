@@ -282,7 +282,7 @@ export default function Home() {
             <div className="success-icon">💝</div>
             <h2>Lựa Chọn Đã Được Gửi!</h2>
             <p>
-              Cảm ơn em đã chọn nha! Lịch trình hẹn hò siêu ngon lành của chúng ta đã được gửi trực tiếp đến Telegram rồi nhé. 🥰
+              Cảm ơn em đã chọn nha! Lịch trình Dating siêu ngon lành của chúng ta đã được gửi trực tiếp đến Telegram rồi nhé. 🥰
             </p>
             
             {mockResponse && (
@@ -308,9 +308,9 @@ export default function Home() {
               <div className="welcome-view">
                 <div className="welcome-logo">💖</div>
                 <h1>Dating Planner</h1>
-                <div className="subtitle">Thiết Kế Buổi Hẹn Hò Của Chúng Ta</div>
+                <div className="subtitle">Thiết Kế Buổi Dating Của Chúng Ta</div>
                 <p>
-                  Chào em yêu! Tuần này anh muốn đưa em đi ăn những món em thích vào những ngày em rảnh. 
+                  Chào Uyên iu! Tuần này anh muốn đưa em đi ăn những món em thích vào những ngày em rảnh. 
                   Hãy nhấn nút bắt đầu để chọn ngày và món ăn muốn ăn nhé!
                 </p>
                 <button className="btn btn-primary" onClick={() => setStep(2)}>
