@@ -201,6 +201,78 @@ h2 {
 }
 .day-card.selected .select-indicator { opacity: 1; transform: scale(1) rotate(0deg); }
 
+/* ── Calendar UI ── */
+.cal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; margin-bottom: 1rem; padding: 0.25rem 0.25rem 0.75rem;
+}
+.cal-nav-btn {
+  width: 42px; height: 42px; border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px; background: rgba(255,255,255,0.04);
+  color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition-bounce);
+}
+.cal-nav-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); }
+.cal-nav-btn:active { transform: scale(0.95); }
+.cal-month-label {
+  font-size: 1.02rem; font-weight: 700; letter-spacing: 0.02em; color: #fff;
+  text-align: center; flex: 1;
+}
+.cal-grid {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem; margin-bottom: 1rem;
+}
+.cal-dow {
+  text-align: center; font-size: 0.72rem; font-weight: 700;
+  color: hsl(var(--text-secondary)); text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 0.2rem 0 0.4rem;
+}
+.cal-cell {
+  position: relative; min-height: 3rem; border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.025); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 0.95rem; cursor: pointer;
+  transition: var(--transition-bounce);
+  overflow: hidden;
+}
+.cal-cell::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, hsla(var(--primary),0.18) 0%, transparent 100%);
+  opacity: 0; transition: var(--transition-smooth);
+}
+.cal-cell:hover { transform: translateY(-2px) scale(1.02); border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); }
+.cal-cell:active { transform: scale(0.97); }
+.cal-cell .cal-num { position: relative; z-index: 1; }
+.cal-cell.cal-empty {
+  background: transparent; border-color: transparent; cursor: default; min-height: 3rem;
+}
+.cal-cell.cal-empty:hover { transform: none; background: transparent; }
+.cal-cell.cal-today {
+  border-color: hsla(var(--primary), 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+.cal-cell.cal-today::before { opacity: 1; }
+.cal-cell.cal-selected {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, #ff5b86 100%);
+  border-color: hsl(var(--primary)); color: #fff;
+  box-shadow: 0 10px 22px hsla(var(--primary),0.28);
+}
+.cal-cell.cal-selected::before { opacity: 0.2; }
+.cal-cell.cal-sun .cal-num { color: #ff9db2; }
+.cal-cell.cal-sat .cal-num { color: #8fd7ff; }
+.cal-check {
+  position: absolute; right: 5px; bottom: 5px; width: 16px; height: 16px;
+  border-radius: 999px; background: rgba(255,255,255,0.2); display: flex;
+  align-items: center; justify-content: center; z-index: 1;
+}
+.cal-selected-count {
+  margin-bottom: 1rem; padding: 0.8rem 0.95rem; border-radius: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+  color: hsl(var(--text-secondary)); text-align: center; font-size: 0.92rem;
+}
+.cal-selected-count strong { color: #fff; }
+
 /* ── Day tabs ── */
 .day-tab-bar {
   display: flex; overflow-x: auto; gap: 0.5rem;
