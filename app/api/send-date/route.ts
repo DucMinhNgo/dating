@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     });
 
     messageText += `━━━━━━━━━━━━━━━━━━━━\n`;
-    messageText += `💌 <i>Chúc hai bạn có một buổi Dating thật ngọt ngào!</i>`;
+    messageText += `💌 <i>Chúc hai Uyên iu dấu có một buổi Dating thật ngọt ngào!</i>`;
 
     // Check if configuration is missing
     if (!token || !chatId) {
